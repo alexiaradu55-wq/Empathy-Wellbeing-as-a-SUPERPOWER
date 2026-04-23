@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Empathy & Wellbeing as a Superpower</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial;
+  background: linear-gradient(180deg,#fcfbff,#f4f8ff,#fffafc);
+  color: #444;
+}
+
+header {
+  background: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 26px;
+  font-weight: bold;
+  color: #8f7cff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+section {
+  padding: 60px 20px;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: 50px;
+  color: #8f7cff;
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: #67c8df;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 20px;
+  background: #8f7cff;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #725cf4;
+}
+
+.box {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+</style>
+
+</head>
+
+<body>
+
+<header>Soul & Mind</header>
+
+<section>
+<h1>Empathy & Wellbeing as a Superpower</h1>
+<p>
+This website is part of the Soul & Mind project and helps students understand emotions,
+develop empathy, and improve their wellbeing in everyday school life.
+</p>
+</section>
+
+<section>
+<h2>How are you feeling today?</h2>
+
+<button onclick="mood('stressed')">Stressed</button>
+<button onclick="mood('sad')">Sad</button>
+<button onclick="mood('anxious')">Anxious</button>
+<button onclick="mood('angry')">Angry</button>
+<button onclick="mood('lonely')">Lonely</button>
+<button onclick="mood('happy')">Happy</button>
+
+<div id="result" class="box">
+Click a mood to receive advice, support and a small action.
+</div>
+</section>
+
+<section>
+<h2>Empathy Guide</h2>
+
+<div class="box">
+<b>Cognitive Empathy:</b> understanding another person's perspective.<br><br>
+<b>Affective Empathy:</b> feeling what another person feels.<br><br>
+<b>Compassionate Empathy:</b> understanding + helping.
+</div>
+</section>
+
+<section>
+<h2>School Help</h2>
+
+<div class="box">
+Exam stress, social anxiety, conflicts and feeling left out are common.
+This website offers simple solutions to help you stay balanced and supported.
+</div>
+</section>
+
+<section>
+<h2>Activities</h2>
+
+<button onclick="activity('breathing')">Breathing</button>
+<button onclick="activity('gratitude')">Gratitude</button>
+<button onclick="activity('kindness')">Kindness</button>
+
+<div id="activityBox" class="box">
+Choose an activity.
+</div>
+</section>
+
+<section>
+<h2>Daily Reminder</h2>
+
+<div id="quote" class="box">
+Empathy and wellbeing are not weaknesses — they are strengths.
+</div>
+
+<button onclick="newQuote()">New Reminder</button>
+</section>
+
+<script>
+function mood(type){
+let box=document.getElementById("result");
+
+if(type=="stressed"){
+box.innerHTML="You feel stressed.<br><br>Advice: do one thing at a time.<br>Try: take 3 deep breaths.";
+}
+
+if(type=="sad"){
+box.innerHTML="You feel sad.<br><br>Advice: talk to someone.<br>Try: write your feelings.";
+}
+
+if(type=="anxious"){
+box.innerHTML="You feel anxious.<br><br>Advice: stay in the present.<br>Try: name 3 things you see.";
+}
+
+if(type=="angry"){
+box.innerHTML="You feel angry.<br><br>Advice: pause before reacting.<br>Try: count to 10.";
+}
+
+if(type=="lonely"){
+box.innerHTML="You feel lonely.<br><br>Advice: connect with someone.<br>Try: send a message.";
+}
+
+if(type=="happy"){
+box.innerHTML="You feel happy.<br><br>Advice: spread positivity.<br>Try: compliment someone.";
+}
+}
+
+function activity(type){
+let box=document.getElementById("activityBox");
+
+if(type=="breathing"){
+box.innerHTML="Breathe in 4 sec, hold 4 sec, out 4 sec. Repeat.";
+}
+
+if(type=="gratitude"){
+box.innerHTML="Write 3 things you are grateful for.";
+}
+
+if(type=="kindness"){
+box.innerHTML="Do one kind thing for someone today.";
+}
+}
+
+function newQuote(){
+let quotes=[
+"Empathy is a superpower.",
+"You are not alone.",
+"Kindness changes everything.",
+"Your feelings matter."
+];
+
+let r=Math.floor(Math.random()*quotes.length);
+document.getElementById("quote").innerHTML=quotes[r];
+}
+</script>
+
+</body>
+</html>
